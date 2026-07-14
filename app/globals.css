@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Bragsheet design tokens — warm paper & ink with a single ember accent.
+  Every UI surface reads from these variables, so dark mode is just a
+  re-assignment under `.dark`. The resume sheet itself is exempt: it
+  always renders as white paper because it previews the printed page.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --paper: #f4f1ea; /* app background */
+  --surface: #fbf9f4; /* panels, header */
+  --raised: #ffffff; /* inputs, bubbles, elevated bits */
+  --canvas: #e7e1d4; /* desk behind the resume sheet */
+  --line: #e3dccd; /* hairline borders */
+  --line-strong: #cfc6b2;
+  --ink: #23201b;
+  --mute: #6d6558;
+  --faint: #a49b8b;
+
+  --ember: #bc5215; /* the one accent */
+  --ember-hover: #a34710;
+  --ember-deep: #8f3e0e; /* accent as text on light */
+  --ember-soft: rgba(188, 82, 21, 0.1);
+
+  --danger-bg: #fdf1ef;
+  --danger-line: #f3cdc6;
+  --danger-text: #b3362a;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: #16130f;
+  --surface: #1d1913;
+  --raised: #27221a;
+  --canvas: #100e0b;
+  --line: #332c20;
+  --line-strong: #47402f;
+  --ink: #ece7dc;
+  --mute: #a89f8f;
+  --faint: #6f675a;
+
+  --ember: #c25a1c;
+  --ember-hover: #d46c2c;
+  --ember-deep: #eb9457; /* accent as text on dark */
+  --ember-soft: rgba(226, 125, 60, 0.14);
+
+  --danger-bg: #2c1512;
+  --danger-line: #58231c;
+  --danger-text: #f0968b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-canvas: var(--canvas);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-ember: var(--ember);
+  --color-ember-hover: var(--ember-hover);
+  --color-ember-deep: var(--ember-deep);
+  --color-ember-soft: var(--ember-soft);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-line: var(--danger-line);
+  --color-danger-text: var(--danger-text);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-jet-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(188, 82, 21, 0.22);
+}
+
+/*
+  The resume document renders in Tinos — the exact font files embedded in the
+  downloaded PDF — so the preview and the PDF share identical text metrics.
+  Kerning/ligature settings pinned to match react-pdf's text engine.
+*/
+.resume-font {
+  font-family: var(--font-resume), "Times New Roman", Times, serif;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* Inline-editable fields on the resume preview (sheet is always white paper) */
+.editable {
+  outline: none;
+  border-radius: 2px;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.editable:hover {
+  background-color: #fbe3cd; /* warm ember tint */
+}
+.editable:focus {
+  background-color: #f6d2ac;
+}
+.editable:empty::before {
+  content: attr(data-placeholder);
+  color: #a8a29e;
+}
+
+/* Chat message entrance */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.msg-in {
+  animation: rise-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Chat typing indicator */
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--faint);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+  .msg-in {
+    animation: none;
+  }
+}
+
+/* Print: only the resume sheet, real text, letter-size margins */
+@page {
+  size: letter;
+  margin: 0.6in;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+  .editable:hover,
+  .editable:focus {
+    background-color: transparent;
+  }
 }
