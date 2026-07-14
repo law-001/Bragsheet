@@ -113,8 +113,8 @@ export default function ResumePdf({ resume }: { resume: ResumeData }) {
     <Document
       title={h.name ? `${h.name} — Resume` : "Resume"}
       author={h.name || undefined}
-      producer="Bragsheet"
-      creator="Bragsheet"
+      producer="Bragi"
+      creator="Bragi"
     >
       <Page size="LETTER" style={styles.page}>
         {/* Header */}

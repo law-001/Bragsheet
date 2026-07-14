@@ -32,13 +32,13 @@ const jetMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bragsheet",
+  title: "Bragi",
   description:
-    "Chat through your student life — orgs, projects, part-time gigs — and Bragsheet rewrites it into a professional, ATS-friendly resume. It never invents a thing.",
+    "Chat through your student life — orgs, projects, part-time gigs — and Bragi rewrites it into a professional, ATS-friendly resume. It never invents a thing.",
 };
 
 // Applies the saved (or system) theme before first paint so dark mode never flashes.
-const THEME_SCRIPT = `try{var t=localStorage.getItem("bragsheet-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+const THEME_SCRIPT = `try{var t=localStorage.getItem("bragi-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({
   children,

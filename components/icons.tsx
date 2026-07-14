@@ -18,7 +18,7 @@ function base(props: IconProps) {
   };
 }
 
-/** Double quotation mark — the Bragsheet mark (your words, in print). Filled, no stroke. */
+/** Double quotation mark — the Bragi mark (your words, in print). Filled, no stroke. */
 export function QuoteIcon({ size = 18, className }: IconProps) {
   return (
     <svg
@@ -113,7 +113,7 @@ export function Logo({ className }: { className?: string }) {
         <QuoteIcon size={13} />
       </span>
       <span className="font-display text-[16px] font-bold tracking-tight text-ink">
-        bragsheet
+        bragi
       </span>
     </span>
   );

@@ -19,7 +19,7 @@ const STORAGE_KEY = "resume-builder-state-v1";
 const GREETING: ChatMessage = {
   role: "assistant",
   content:
-    "Hi, I'm your resume coach. Most students think they have \"no experience\" — by the end of this chat you'll see that's not true.\n\nFirst things first: what's your full name?",
+    "Hi, I'm Bragi, your resume coach. Most students think they have \"no experience\" — by the end of this chat you'll see that's not true.\n\nFirst things first: what's your full name?",
 };
 
 type SavedState = {

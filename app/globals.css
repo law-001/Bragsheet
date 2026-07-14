@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Bragsheet design tokens — warm paper & ink with a single ember accent.
+  Bragi design tokens — warm paper & ink with a single ember accent.
   Every UI surface reads from these variables, so dark mode is just a
   re-assignment under `.dark`. The resume sheet itself is exempt: it
   always renders as white paper because it previews the printed page.

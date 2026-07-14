@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { MoonIcon, SunIcon } from "@/components/icons";
 
-const THEME_KEY = "bragsheet-theme";
+const THEME_KEY = "bragi-theme";
 
 // The <html> class is the source of truth (set pre-hydration by layout.tsx's
 // inline script). Watch it so any change — including this button — re-renders.

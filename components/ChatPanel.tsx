@@ -136,7 +136,7 @@ export default function ChatPanel({ messages, stage, loading, error, onSend }: P
           </button>
         </div>
         <p className="mt-2 text-[11px] leading-snug text-faint">
-          Bragsheet never invents achievements — it only rewrites what you actually did.
+          Bragi never invents achievements — it only rewrites what you actually did.
         </p>
       </div>
     </div>

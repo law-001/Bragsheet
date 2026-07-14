@@ -1,6 +1,6 @@
-# Bragsheet — the honest brag that becomes your first resume
+# Bragi — the honest brag that becomes your first resume
 
-Answer casual questions in a chat ("what orgs did you join? any school projects?") and Bragsheet translates your student life into a professional, ATS-friendly resume — single column, text only, printable to PDF. It never invents a thing: every claim traces back to something you actually said.
+Answer casual questions in a chat ("what orgs did you join? any school projects?") and Bragi — named after the Norse god of poetry — translates your student life into a professional, ATS-friendly resume — single column, text only, printable to PDF. It never invents a thing: every claim traces back to something you actually said.
 
 ## Setup
 
